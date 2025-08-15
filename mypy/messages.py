@@ -2514,6 +2514,9 @@ class MessageBuilder:
         for types, context in iter_errors.yield_revealed_type_infos():
             self.reveal_type(mypy.typeops.make_simplified_union(types), context)
 
+    def cannot_instantiate_none_type(self, context: Context) -> None:
+    self.fail(
+        "Cannot instantiate 'Type[None]' as 'NoneType' is not a regular class", context)
 
 def quote_type_string(type_string: str) -> str:
     """Quotes a type representation for use in messages."""

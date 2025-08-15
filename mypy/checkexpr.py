@@ -1925,6 +1925,14 @@ class ExpressionChecker(ExpressionVisitor[Type], ExpressionCheckerSharedApi):
         if isinstance(item, TypedDictType):
             return self.typeddict_callable_from_context(item)
 
+        # Add special handling for NoneType
+        if isinstance(item, NoneType):
+            # Return an appropriate type or error message for Type[None]
+            # For example, we could return a special callable that represents type(None)
+            # or we could return an error specific to NoneType
+            self.msg.cannot_instantiate_none_type(context)
+            return AnyType(TypeOfAny.from_error)
+
         self.msg.unsupported_type_type(item, context)
         return AnyType(TypeOfAny.from_error)
 
